@@ -1,5 +1,4 @@
 <?php
-
 namespace App\Models;
 
 // use Illuminate\Contracts\Auth\MustVerifyEmail;
@@ -9,21 +8,22 @@ use Illuminate\Notifications\Notifiable;
 
 class User extends Authenticatable
 {
-
-public function assessments(){
-    return $this->hasMany(PerformanceAssessment::class);
-}
-
-public function scores(){
-    return $this->hasMany(PerformanceScore::class,'evaluator_id');
-}
-
-public function roles(){
-    return $this->belongsToMany(Role::class,'user_roles');
-}
-
-    /** @use HasFactory<\Database\Factories\UserFactory> */
     use HasFactory, Notifiable;
+
+    /**
+     * Menunjuk langsung ke database bskp_attendance dan tabel users
+     */
+    protected $table = 'bskp_attendance.users';
+
+    public function assessments()
+    {
+        return $this->hasMany(PerformanceAssessment::class);
+    }
+
+    public function scores()
+    {
+        return $this->hasMany(PerformanceScore::class, 'evaluator_id');
+    }
 
     /**
      * The attributes that are mass assignable.
@@ -61,7 +61,31 @@ public function roles(){
     {
         return [
             'email_verified_at' => 'datetime',
-            'password' => 'hashed',
+            'password'          => 'hashed',
         ];
+    }
+
+    public function evaluatorSetting()
+    {
+        return $this->hasOne(EmployeeEvaluator::class, 'user_nik', 'nik');
+    }
+
+    public function roles()
+    {
+        // parameter: model tujuan, nama tabel pivot, fk di tabel pivot u/ user, fk di tabel pivot u/ role, local key u/ user, local key u/ role
+        return $this->belongsToMany(Role::class, 'user_roles', 'user_nik', 'role_id', 'nik', 'id');
+    }
+
+    public function hasRole($role): bool
+    {
+        if (! $this->relationLoaded('roles')) {
+            $this->load('roles');
+        }
+
+        if (is_array($role)) {
+            return $this->roles->whereIn('name', $role)->isNotEmpty();
+        }
+
+        return $this->roles->contains('name', $role);
     }
 }

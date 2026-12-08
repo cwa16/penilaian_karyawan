@@ -1,10 +1,8 @@
 <x-app-layout>
     <div class="max-w-7xl mx-auto py-4 flex items-center justify-between">
         <div class="flex items-center space-x-3">
-            <img src="{{ asset('images/logobskp2.png') }}" 
-                alt="Company Logo" 
-                class="h-10 w-auto">
-            
+            <img src="{{ asset('images/logobskp2.png') }}" alt="Company Logo" class="h-10 w-auto">
+
             <div>
                 <h1 class="text-lg font-semibold text-gray-800 leading-tight">
                     PT. Bridgestone Kalimantan Plantation
@@ -19,7 +17,8 @@
         <div class="bg-white shadow-lg rounded-lg overflow-hidden">
 
             {{-- Header --}}
-            <div class="px-6 py-4 border-b border-gray-100 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+            <div
+                class="px-6 py-4 border-b border-gray-100 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
                 <div>
                     <h2 class="text-xl font-semibold text-gray-800">
                         Pilih Karyawan – {{ $period->name }}
@@ -32,8 +31,8 @@
                 <a href="{{ route('admin.performance.periods.index') }}"
                     class="inline-flex items-center gap-2 px-3 py-1.5 bg-gray-100 rounded-md text-sm border text-gray-700 hover:bg-gray-200 shadow">
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                            d="M15 19l-7-7 7-7"></path>
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7">
+                        </path>
                     </svg>
                     Kembali Ke Periode
                 </a>
@@ -44,9 +43,7 @@
 
                 <div class="relative w-full max-w-sm">
 
-                    <input type="search"
-                        name="q"
-                        value="{{ request('q') }}"
+                    <input type="search" name="q" value="{{ request('q') }}"
                         placeholder="Cari nama / NIK / jabatan"
                         class="w-full pl-9 pr-3 py-1.5 border rounded-md text-sm" />
 
@@ -110,25 +107,40 @@
                                             Belum
                                         </span>
                                     @else
-                                        <span class="px-2 py-0.5 text-xs rounded-full
-                                            {{ $r['assessment']->status === 'approved' ? 'bg-green-100 text-green-700' :
-                                            ($r['assessment']->status === 'rejected' ? 'bg-red-100 text-red-700' : 'bg-yellow-100 text-yellow-700') }}">
+                                        <span
+                                            class="px-2 py-0.5 text-xs rounded-full
+                                            {{ $r['assessment']->status === 'approved'
+                                                ? 'bg-green-100 text-green-700'
+                                                : ($r['assessment']->status === 'rejected'
+                                                    ? 'bg-red-100 text-red-700'
+                                                    : 'bg-yellow-100 text-yellow-700') }}">
                                             {{ strtoupper($r['assessment']->status) }}
                                         </span>
                                     @endif
                                 </td>
-
                                 <td class="px-1 py-1.5 text-center">
-                                    <div class="inline-flex gap-1">
-                                        <a href="{{ route('performance.input', ['periodId' => $period->id, 'nik' => $r['nik']]) }}"
-                                            class="px-2 py-1 bg-blue-600 text-white whitespace-nowrap rounded text-xs hover:bg-blue-700"
-                                        >
-                                            Isi penilaian
-                                        </a>
-                                        <a href="#"
-                                            class="px-2 py-1 bg-gray-100 border rounded text-xs hover:bg-gray-50 hidden">
-                                            Detail
-                                        </a>
+                                    <div class="flex justify-center w-full">
+                                        @if ($r['is_locked'])
+                                            {{-- Tombol Terkunci --}}
+                                            <span
+                                                class="inline-flex items-center justify-center gap-1 px-2 py-1 bg-gray-100 text-gray-500 rounded text-[9px] font-semibold border border-gray-200 cursor-not-allowed w-full max-w-[110px] text-center leading-tight shadow-sm"
+                                                title="{{ $r['lock_msg'] }}">
+                                                <svg class="w-3 h-3 text-gray-400 flex-shrink-0" fill="none"
+                                                    stroke="currentColor" viewBox="0 0 24 24">
+                                                    <path stroke-linecap="round" stroke-linejoin="round"
+                                                        stroke-width="2"
+                                                        d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z">
+                                                    </path>
+                                                </svg>
+                                                <span class="truncate">{{ $r['lock_msg'] }}</span>
+                                            </span>
+                                        @else
+                                            {{-- Tombol Buka --}}
+                                            <a href="{{ route('performance.input', ['periodId' => $period->id, 'nik' => $r['nik']]) }}"
+                                                class="inline-flex items-center justify-center px-2 py-1 bg-blue-600 text-white rounded text-[10px] hover:bg-blue-700 font-medium w-full max-w-[110px] shadow-sm transition-colors">
+                                                Isi Penilaian
+                                            </a>
+                                        @endif
                                     </div>
                                 </td>
                             </tr>

@@ -1,10 +1,8 @@
 <x-app-layout>
-    <div class="max-w-7xl mx-auto py-4 flex items-center justify-between">
+    <div class="max-w-7xl py-4 flex items-center justify-start">
         <div class="flex items-center space-x-3">
-            <img src="{{ asset('images/logobskp2.png') }}" 
-                alt="Company Logo" 
-                class="h-10 w-auto">
-            
+            <img src="{{ asset('images/logobskp2.png') }}" alt="Company Logo" class="h-10 w-auto">
+
             <div>
                 <h1 class="text-lg font-semibold text-gray-800 leading-tight">
                     PT. Bridgestone Kalimantan Plantation
@@ -51,13 +49,8 @@
                 @endforeach
             </select>
 
-            <input
-                type="text"
-                name="search"
-                value="{{ request('search') }}"
-                placeholder="Cari nama karyawan..."
-                class="border rounded px-3 py-1 w-full"
-            >
+            <input type="text" name="search" value="{{ request('search') }}" placeholder="Cari nama karyawan..."
+                class="border rounded px-3 py-1 w-full">
         </form>
     </div>
 

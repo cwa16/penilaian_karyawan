@@ -20,9 +20,9 @@ class EmployeeDetailsController extends Controller
         }
 
         $query = User::query();
-        
+
         if ($login->status != 'Manager') {
-            $query->where('dept_code', $login->dept_code);
+            $query->where('dept', $login->dept);
         }
 
         // Ambil filter dari request
@@ -31,7 +31,7 @@ class EmployeeDetailsController extends Controller
         $jabatan = $request->get('jabatan');
         $search = $request->get('search');
 
-        $employees = $query->get();
+        $employees = $query->where('active', 'yes')->get();
 
         if ($status) $query->where('status', $status);
         if ($dept) $query->where('dept', $dept);

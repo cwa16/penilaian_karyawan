@@ -23,7 +23,7 @@ class DashboardController extends Controller
 
         // Batasi data jika bukan Manager
         if ($login->status != 'Manager') {
-            $query->where('dept_code', $login->dept_code);
+            $query->where('dept', $login->dept);
         }
 
         if($status) $query->where('status', $status);
@@ -31,7 +31,7 @@ class DashboardController extends Controller
         if($jabatan) $query->where('jabatan', $jabatan);
         if($search) $query->where('name', 'like', '%'.$search.'%');
 
-        $employees = $query->get();
+        $employees = $query->where('active', 'yes')->get();
 
         // Ambil data unik untuk dropdown filter
         $allStatus = User::select('status')->distinct()->pluck('status');
