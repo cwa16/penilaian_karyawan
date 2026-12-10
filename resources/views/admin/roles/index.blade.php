@@ -28,17 +28,6 @@
                     @endif
                 </form>
 
-                @if (session('success'))
-                    <div
-                        class="mb-4 bg-green-50 text-green-700 p-3 rounded-md text-sm border border-green-200 flex items-center gap-2">
-                        <svg class="w-5 h-5 text-green-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7">
-                            </path>
-                        </svg>
-                        {{ session('success') }}
-                    </div>
-                @endif
-
                 {{-- Tabel Manajemen Role --}}
                 <form method="POST" action="{{ route('user-roles.sync') }}">
                     @csrf

@@ -24,18 +24,6 @@
 
                 {{-- Body --}}
                 <div class="px-6 py-6">
-                    @if (session('success'))
-                        <div id="success-msg" class="mb-4 px-4 py-3 rounded-md bg-green-100 text-green-800">
-                            {{ session('success') }}
-                        </div>
-
-                        <script>
-                            setTimeout(function() {
-                                const msg = document.getElementById('success-msg');
-                                if (msg) msg.style.display = 'none';
-                            }, 5000);
-                        </script>
-                    @endif
                     @if ($periods->isEmpty())
                         <div class="rounded-md bg-red-50 border border-red-100 p-4 flex items-start gap-3">
                             <div class="text-red-600">
@@ -96,7 +84,7 @@
                                             </td>
                                             <td class="px-4 py-3 text-center">
                                                 <div class="inline-flex items-center gap-2">
-                                                    <a href="/performance/{{ $p->id }}/employees"
+                                                    <a href="{{ route('performance.employees', $p->id) }}"
                                                         class="inline-flex items-center gap-2 px-3 py-1 bg-blue-600 text-white rounded-md text-sm hover:bg-blue-700 shadow">
                                                         <svg class="w-4 h-4" fill="none" stroke="currentColor"
                                                             viewBox="0 0 24 24">
@@ -118,7 +106,9 @@
                                                     </a>
                                                     <form
                                                         action="{{ route('admin.performance.periods.destroy', $p->id) }}"
-                                                        method="POST" class="delete-period-form"
+                                                        method="POST" class="swal-delete-form"
+                                                        data-confirm-title="Hapus Periode?"
+                                                        data-confirm-text="Apakah Anda yakin ingin menghapus periode {{ $p->name }}?"
                                                         style="display:inline;">
                                                         @csrf
                                                         @method('DELETE')
@@ -176,65 +166,4 @@
         </div>
     </div>
     </div>
-    <div id="deleteModal" class="fixed inset-0 flex items-center justify-center bg-black bg-opacity-40 hidden z-50">
-
-        <div class="bg-white rounded-lg shadow-lg p-6 text-center w-80">
-
-            <h3 class="text-lg font-semibold text-gray-800 mb-2">
-                Hapus Periode
-            </h3>
-
-            <p class="text-sm text-gray-500 mb-5">
-                Apakah Anda yakin ingin menghapus periode ini?
-            </p>
-
-            <div class="flex justify-center gap-3">
-
-                <button onclick="closeDeleteModal()"
-                    class="px-4 py-2 rounded bg-gray-300 hover:bg-gray-400 text-gray-800">
-                    Batal
-                </button>
-
-                <button onclick="confirmDelete()" class="px-4 py-2 rounded bg-red-600 hover:bg-red-700 text-white">
-                    Hapus
-                </button>
-
-            </div>
-
-        </div>
-
-    </div>
 </x-app-layout>
-<script>
-    let deleteForm = null;
-
-    document.addEventListener("DOMContentLoaded", function() {
-
-        document.querySelectorAll('.delete-period-form').forEach(function(form) {
-
-            form.addEventListener('submit', function(e) {
-
-                e.preventDefault();
-
-                deleteForm = form;
-
-                document.getElementById('deleteModal').classList.remove('hidden');
-
-            });
-
-        });
-
-    });
-
-    function closeDeleteModal() {
-        document.getElementById('deleteModal').classList.add('hidden');
-    }
-
-    function confirmDelete() {
-
-        if (deleteForm) {
-            deleteForm.submit();
-        }
-
-    }
-</script>

@@ -11,7 +11,6 @@ use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\EmployeeController;
 use App\Http\Controllers\EmployeeDetailsController;
 use App\Http\Controllers\EvaluatorSettingController;
-use App\Http\Controllers\ImportController;
 use App\Http\Controllers\KpiController;
 use App\Http\Controllers\KpiKualitatifController;
 use App\Http\Controllers\ManagerAssessmentController;
@@ -21,11 +20,19 @@ use App\Http\Controllers\PerformancePeriodController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\SummaryController;
 use App\Http\Controllers\UserRoleController;
+use App\Models\User;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Route;
 
-Route::middleware(['web', 'check.token'])->get('/doc-app', function (Request $request) {
+Route::middleware(['web'])->get('/bskp-gate-employee-assessment/public', function (Request $request) {
     $token = $request->query('token');
     $appId = $request->query('app_id');
+
+    if (! $token || ! $appId) {
+        abort(400, 'Token dan App ID harus disertakan.');
+    }
 
     $response = Http::withToken($token)->get("http://192.168.99.202/bskp-gate/public/api/profile?app_id={$appId}");
 
@@ -56,14 +63,6 @@ Route::get('/kpi-kualitatif/{period}', [KpiKualitatifController::class, 'index']
 Route::post('/kpi-kualitatif/import/{period}', [KpiKualitatifController::class, 'import'])
     ->name('kpi-kualitatif.import');
 
-Route::get('/criteria/export/pdf',
-    [PerformanceCriteriaController::class, 'exportPdf']
-)->name('criteria.export.pdf');
-#monitoring
-Route::get('/assessment-monitoring',
-    [AssessmentMonitoringController::class, 'index']
-)->name('assessment.monitoring');
-
 #PDF form criteria
 Route::get('/criteria/export/pdf',
     [PerformanceCriteriaController::class, 'exportPdf']
@@ -83,20 +82,17 @@ Route::get('/assessment-monitoring',
     [AssessmentMonitoringController::class, 'index']
 )->name('assessment.monitoring');
 
-#creteria
-Route::resource('criteria', PerformanceCriteriaController::class);
-
 #KPI
 Route::get('/kpi', [KpiController::class, 'index'])->name('kpi.index');
 Route::post('/kpi/import', [KpiController::class, 'import'])->name('kpi.import');
 Route::get('/kpi/{id}', [KpiController::class, 'show'])->name('kpi.show');
-#creteria
+
+#criteria
 Route::resource('criteria', PerformanceCriteriaController::class)
     ->parameters([
         'criteria' => 'criteria',
     ]);
 Route::get('/upload', function () {return view('upload');});
-Route::post('/import-csv', [ImportController::class, 'import']);
 
 Route::get('/dashboard', [DashboardController::class, 'index'])
     ->middleware(['auth'])
@@ -139,12 +135,6 @@ Route::get(
 Route::middleware(['auth', 'role:HRD'])->group(function () {
     Route::get('/evaluator-settings', [EvaluatorSettingController::class, 'index'])->name('evaluator-settings.index');
     Route::post('/evaluator-settings', [EvaluatorSettingController::class, 'store'])->name('evaluator-settings.store');
-    Route::prefix('admin/performance')->name('admin.performance.')->group(function () {
-        Route::resource('periods', PerformancePeriodController::class);
-    });
-
-    Route::get('/performance/input/{periodId}/{nik}', [PerformanceController::class, 'form'])->name('performance.input');
-    Route::post('/performance/input/save', [PerformanceController::class, 'save']);
 
     Route::get('/employees', [EmployeeController::class, 'index'])->name('employees.index');
     #Employee-details
@@ -155,24 +145,21 @@ Route::middleware(['auth', 'role:HRD'])->group(function () {
 });
 
 Route::middleware(['auth', 'role:administrator'])->group(function () {
-
     Route::get('/user-roles', [UserRoleController::class, 'index'])->name('user-roles.index');
     Route::post('/user-roles', [UserRoleController::class, 'sync'])->name('user-roles.sync');
+});
 
+Route::middleware(['auth', 'role:HRD,administrator'])->group(function () {
     Route::prefix('admin/performance')->name('admin.performance.')->group(function () {
         Route::resource('periods', PerformancePeriodController::class);
     });
-
-    Route::get('/performance/input/{periodId}/{nik}', [PerformanceController::class, 'form'])->name('performance.input');
-    Route::post('/performance/input/save', [PerformanceController::class, 'save']);
 });
 
-Route::middleware(['auth', 'role:inputer'])->group(function () {
+Route::middleware(['auth', 'role:HRD,administrator,inputer'])->group(function () {
     Route::get('/performance/{period}/employees', [PerformanceController::class, 'employeesByPeriod'])->name('performance.employees');
-
     Route::get('/performance/periods', [PerformancePeriodController::class, 'index'])->name('performance.periods');
     Route::get('/performance/input/{periodId}/{nik}', [PerformanceController::class, 'form'])->name('performance.input');
-    Route::post('/performance/input/save', [PerformanceController::class, 'save']);
+    Route::post('/performance/input/save', [PerformanceController::class, 'save'])->name('performance.input.save');
 });
 
 // ROUTE LOGIN BAWAAN BREEZE

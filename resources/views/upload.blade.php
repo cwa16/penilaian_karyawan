@@ -4,7 +4,7 @@
     <p style="color:green">{{ session('success') }}</p>
 @endif
 
-<form action="/import-csv" method="POST" enctype="multipart/form-data">
+<form action="{{ route('import.csv') }}" method="POST" enctype="multipart/form-data">
     @csrf
     <input type="file" name="file" accept=".csv" required>
     <button type="submit">Import</button>

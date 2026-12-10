@@ -39,12 +39,6 @@
                         class="bg-gray-800 text-white px-4 py-2 rounded-md text-sm hover:bg-gray-700">Filter</button>
                 </form>
 
-                @if (session('success'))
-                    <div class="mb-4 bg-green-50 text-green-700 p-3 rounded-md text-sm border border-green-200">
-                        {{ session('success') }}
-                    </div>
-                @endif
-
                 {{-- Tabel Mapping --}}
                 <form method="POST" action="{{ route('evaluator-settings.store') }}">
                     @csrf

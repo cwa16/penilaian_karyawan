@@ -51,12 +51,6 @@
                 </button>
             </form>
 
-            @if(session('success'))
-                <div class="bg-green-100 text-green-700 px-4 py-2 mb-4 rounded text-sm">
-                    {{ session('success') }}
-                </div>
-            @endif
-
             @php
             function excelPercent($value, $isPercentColumn = true) {
                 if ($value === null) return '-';

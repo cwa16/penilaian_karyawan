@@ -52,25 +52,6 @@
                 </a>
             </div>
         </div>
-        {{-- FLASH MESSAGE --}}
-        @if (session('success'))
-            <div id="success-msg" class="mb-4 px-4 py-3 rounded-md bg-green-100 text-green-800">
-                {{ session('success') }}
-            </div>
-
-            <script>
-                setTimeout(function() {
-                    const msg = document.getElementById('success-msg');
-                    if(msg) msg.style.display = 'none';
-                }, 5000);
-            </script>
-        @endif
-
-        @if (session('error'))
-            <div class="mb-4 px-4 py-3 rounded-md bg-red-100 text-red-800">
-                {{ session('error') }}
-            </div>
-        @endif
         <div class="overflow-x-auto">
             <table class="w-full border text-sm">
 
@@ -182,7 +163,9 @@
 
                                 <form action="{{ route('criteria.destroy', $c->id) }}"
                                     method="POST"
-                                    onsubmit="return confirm('Yakin mau hapus kriteria ini?')">
+                                    class="swal-delete-form"
+                                    data-confirm-title="Hapus Kriteria?"
+                                    data-confirm-text="Yakin mau hapus kriteria {{ $c->code }} - {{ $c->name }}?">
                                     @csrf
                                     @method('DELETE')
                                     <button type="submit"

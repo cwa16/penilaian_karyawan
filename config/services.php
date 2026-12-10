@@ -35,4 +35,8 @@ return [
         ],
     ],
 
+    'bskp_gate' => [
+        'url' => rtrim((string) env('BSKP_GATE_URL', 'http://192.168.99.202/bskp-gate/public'), '/'),
+    ],
+
 ];

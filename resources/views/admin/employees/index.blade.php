@@ -53,7 +53,7 @@
                                 </span>
                             </td>
                             <td class="border px-3 py-2 text-center space-x-1">
-                                <a href="{{ route('employees.show', $emp->id) }}"
+                                <a href="{{ route('employee-details.detail', $emp->id) }}"
                                     class="px-2 py-1 text-xs bg-blue-600 text-white rounded">
                                     Detail
                                 </a>

@@ -150,7 +150,7 @@
                                     Kembali ke Halaman Sebelumnya
                                 </button>
 
-                                <a href="{{ url('/') }}"
+                                <a href="{{ route('dashboard') }}"
                                     class="inline-flex items-center gap-2 px-5 py-2 bg-slate-900 text-white rounded-lg text-xs font-semibold hover:bg-slate-800 transition-all shadow-xs">
                                     <svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor"
                                         viewBox="0 0 24 24">

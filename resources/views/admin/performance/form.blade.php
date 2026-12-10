@@ -86,13 +86,7 @@
             {{-- Body --}}
             <div class="px-6 py-4">
 
-                <!-- @if (session('success'))
-<div class="mb-3 p-2 bg-green-50 border border-green-200 text-green-800 rounded-md text-xs">
-                        {{ session('success') }}
-                    </div>
-@endif -->
-
-                <form method="POST" action="/performance/input/save">
+                <form method="POST" action="{{ route('performance.input.save') }}">
                     @csrf
                     <input type="hidden" name="assessment_id" value="{{ $assessment->id }}">
 

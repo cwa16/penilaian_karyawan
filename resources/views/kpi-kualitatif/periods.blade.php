@@ -97,23 +97,6 @@ class="bg-white p-6 rounded-xl shadow hover:shadow-lg border hover:border-blue-5
 </div>
 
 </div>
-<div id="periodAlert" 
-class="fixed inset-0 flex items-center justify-center bg-black bg-opacity-40 hidden z-50">
-
-    <div class="bg-white rounded-lg shadow-lg p-6 text-center w-80">
-
-        <h3 id="alertTitle" class="text-lg font-semibold text-gray-800 mb-2"></h3>
-
-        <p id="alertMessage" class="text-sm text-gray-500 mb-4"></p>
-
-        <button onclick="closeAlert()" 
-        class="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700">
-            OK
-        </button>
-
-    </div>
-
-</div>
 </x-app-layout>
 <script>
 
@@ -125,36 +108,31 @@ document.addEventListener("DOMContentLoaded", function(){
 
             e.preventDefault();
 
-            const year = el.querySelector('div').innerText.trim();
+            const year = parseInt(el.querySelector('div').innerText.trim(), 10);
             const currentYear = new Date().getFullYear();
 
-            const title = document.getElementById("alertTitle");
-            const message = document.getElementById("alertMessage");
+            let title = "Periode Tidak Dapat Diakses";
+            let message = "Data periode ini belum dapat diakses.";
 
             if(year > currentYear){
-
-                title.innerText = "Periode Belum Dimulai";
-                message.innerText = "Periode ini belum dimulai sehingga data belum dapat diakses.";
-
+                title = "Periode Belum Dimulai";
+                message = "Periode ini belum dimulai sehingga data belum dapat diakses.";
+            } else if(year === currentYear){
+                title = "Penilaian Sedang Berlangsung";
+                message = "Periode ini masih dalam proses penilaian sehingga data belum dapat diakses.";
             }
 
-            if(year == currentYear){
-
-                title.innerText = "Penilaian Sedang Berlangsung";
-                message.innerText = "Periode ini masih dalam proses penilaian sehingga data belum dapat diakses.";
-
-            }
-
-            document.getElementById('periodAlert').classList.remove('hidden');
+            Swal.fire({
+                icon: 'info',
+                title: title,
+                text: message,
+                confirmButtonColor: '#2563eb'
+            });
 
         });
 
     });
 
 });
-
-function closeAlert(){
-    document.getElementById('periodAlert').classList.add('hidden');
-}
 
 </script>
